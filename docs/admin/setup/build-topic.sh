@@ -17,6 +17,11 @@ XERO_ROOT="${XERO_ROOT:-$HOME/xero}"                    # the area to make
 XERO_TOPIC="${XERO_TOPIC:-xerosere}"                    # the topic to make in it
 XERO_ENV="${XERO_ENV:-gcc15}"                           # the name the area gives the environment
 XEROSERE_GIT="${XEROSERE_GIT:-https://github.com}"      # where the package repositories are
+# The compiler, if not the gcc and g++ of the environment's view.  An image made
+# by "mspack image" names its compiler in MSPACK_GCC_PREFIX: that one comes
+# with its own assembler and linker, which the code it compiles needs.
+XEROSERE_CC="${XEROSERE_CC:-${MSPACK_GCC_PREFIX:+$MSPACK_GCC_PREFIX/bin/gcc}}"
+XEROSERE_CXX="${XEROSERE_CXX:-${MSPACK_GCC_PREFIX:+$MSPACK_GCC_PREFIX/bin/g++}}"
 XEROSERE_PACKAGES="$(realpath "${XEROSERE_PACKAGES:-$(dirname "$0")/packages.txt}")"
 # xdoc:end settings
 
@@ -38,6 +43,8 @@ cat >> xero.toml <<EOF
 profile = "view"
 cxx_standard = "23"
 build_type = "Release"
+${XEROSERE_CC:+cc = \"$XEROSERE_CC\"}
+${XEROSERE_CXX:+cxx = \"$XEROSERE_CXX\"}
 
 [envs.$XERO_ENV.prepend]
 PHLEX_PLUGIN_PATH = ["{install}/lib"]
