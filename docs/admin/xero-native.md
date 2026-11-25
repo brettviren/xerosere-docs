@@ -6,9 +6,13 @@ status: placeholder
 
 # Install with xero and a native Spack
 
-*Placeholder.  Covers: installing `xero`, making an area, the Spack
-environment that provides the external packages, building the `xerosere`
-topic, checking the result.  On the host directly.*
+An area on the host, with the external packages built by Spack on the host.
+Choose this to work directly on a machine you control.
+
+1. [Build the external packages with Spack on the host](externals-spack.md).
+2. [Build the xerosere packages with xero](xero-topic.md), with
+   `XEROSERE_ENV_DIR` set to the environment directory under the area's
+   `extern/envs/`.
 
 ## setup.sh
 

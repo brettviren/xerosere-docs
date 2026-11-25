@@ -155,6 +155,17 @@ class Site:
                         self.pages.append(Page(pkg, readme, base + "index.md"))
                         break
 
+    def asset(self, pname: str, path: str) -> str | None:
+        """The site path of a non-page file kept in a package's docs directory
+        (a script, a figure, a configuration file), else None."""
+        pkg = self.packages.get(pname)
+        if pkg is None or pkg.root is None or pkg.kind == "external" or path.endswith(".md"):
+            return None
+        if not path.startswith(pkg.docs + "/") or not (pkg.root / path).is_file():
+            return None
+        base = "" if pkg.name == MAIN else f"packages/{pkg.name}/"
+        return base + path[len(pkg.docs) + 1:]
+
     def by_address(self) -> dict[str, Page]:
         return {p.address: p for p in self.pages}
 

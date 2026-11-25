@@ -1,0 +1,28 @@
+# Containerfile: the xerosere packages on top of the external packages.
+#
+#   podman build -t localhost/xerosere/xerosere:1 -f Containerfile .
+#
+# EXTERNALS is the image made by `mspack image` (docs/admin/externals-multispack.md).
+ARG EXTERNALS=localhost/xerosere/externals:1
+FROM ${EXTERNALS}
+
+# Where the pieces come from.  Override with --build-arg.
+ARG XERO_SOURCE=git+https://github.com/brettviren/xero
+ARG XEROSERE_GIT=https://github.com
+ARG XEROSERE_ENV_DIR=/cvmfs/xerosere.example.org/env/xerosere
+
+RUN command -v git >/dev/null || (dnf -y install git-core && dnf clean all)
+
+# uv, then xero, for every user of the image.
+RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
+RUN UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin UV_PYTHON_INSTALL_DIR=/opt/uv/python \
+    uv tool install ${XERO_SOURCE}
+
+# The area and the build: the same script as every other way to install.
+COPY build-topic.sh packages.txt /opt/xerosere/setup/
+RUN XERO_ROOT=/opt/xerosere/area XEROSERE_ENV_DIR=${XEROSERE_ENV_DIR} XEROSERE_GIT=${XEROSERE_GIT} \
+    bash /opt/xerosere/setup/build-topic.sh
+
+# The environment: /opt/xerosere/setup.sh.
+COPY xero.sh /opt/xerosere/setup/xero.sh
+COPY container.sh /opt/xerosere/setup.sh

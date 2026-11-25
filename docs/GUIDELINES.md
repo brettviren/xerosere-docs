@@ -82,6 +82,7 @@ tracks:
 | `viewpoint` | The point of viewpoint.  Omit only on pages that are not for readers of one viewpoint (the top index, guidelines). |
 | `status` | `placeholder`: outline only.  `draft`: content, not yet reviewed by a human.  `reviewed`: a human has read it against the code. |
 | `tracks` | The code this page describes.  A page that describes code must name it. |
+| `tested` | On a page of steps: when they were last run as written, and what was and was not covered. |
 | `kind` | `notebook` for a notebook.  Omit otherwise. |
 | `notebook`, `through` | On a page made from a notebook: the notebook file, and the date of its last entry taken in. |
 

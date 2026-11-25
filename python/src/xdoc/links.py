@@ -84,6 +84,8 @@ def rewrite(site: Site, page: Page, body: str, ext: str = ".html") -> str:
             if dest := pages.get(f"{pname}/{path}"):
                 new = os.path.relpath(dest.site, posixpath.dirname(page.site) or ".")
                 new = re.sub(r"\.md$", ext, new) + sep + frag
+            elif asset := site.asset(pname, path):
+                new = os.path.relpath(asset, posixpath.dirname(page.site) or ".")
             else:
                 new = site.packages[pname].blob_url(path) or m.group(2)
             line = line[:m.start(2)] + new + line[m.end(2):]

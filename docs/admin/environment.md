@@ -52,6 +52,6 @@ lists the standard jobs.
 | way to install | setup.sh |
 |---|---|
 | [xero, native](xero-native.md) | [setup/xero.sh](setup/xero.sh) |
-| [xero with multispack](xero-multispack.md) | the same |
-| [container](container.md) | to come |
+| [xero with multispack](xero-multispack.md) | the same, inside the container |
+| [container](container.md) | [setup/container.sh](setup/container.sh), in the image as `/opt/xerosere/setup.sh` |
 | [official DUNE builds](dune-official.md) | to come |

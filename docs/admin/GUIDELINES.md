@@ -40,5 +40,22 @@ want to know after each step that it worked.
    [the environment](environment.md).
 8. Problems: only ones that were seen, each with its cause.
 
-Every command on an install page must have been run as written.  Name the
-host and date of the last run in the pull request, not on the page.
+## Factoring
+
+An installation is two parts: the external packages, and the xerosere
+packages built on them.  Each part has its own pages.  A way to install is a
+short page that names its choice for each part and adds only what is its
+own.  Steps that two ways share are written once.
+
+## Tested steps
+
+- Steps are kept as files in `setup/` (scripts, a `Containerfile`,
+  configuration) and shown on pages as snippets.  The page and the test then
+  use the same text.
+- Every way to install runs the same `build-topic.sh`.  What differs between
+  ways is a setting of that script, not a copy of it.
+- The container image is the reference: instructions on other pages are
+  tested in it.
+- A page records what was run in its front matter, `tested:`, with the date
+  and what was and was not covered.  A page whose steps were not run says so
+  there and stays `draft`.

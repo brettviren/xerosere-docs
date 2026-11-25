@@ -1,0 +1,30 @@
+# The xerosere packages: NAME REF OWNER
+# OWNER is the account on the forge; the repository is OWNER/NAME.
+hep-units                 main       brettviren
+boost-config              main       brettviren
+hep-config                main       brettviren
+arrow-hdf                 main       brettviren
+arrow-ntuple              main       brettviren
+gdml-objects              main       brettviren
+dune-daq-types            main       brettviren
+dune-daq-codec            main       brettviren
+dune-daq-hdf              main       brettviren
+edep-arrow                main       brettviren
+wire-cell-arrow           main       WireCell
+wire-cell-toolkit         phlex-0.4  WireCell
+phlexed                   phlex-0.4  brettviren
+phlex-config              phlex-0.4  brettviren
+phlex-arrow-common        phlex-0.4  brettviren
+phlex-arrow-hdf           phlex-0.4  brettviren
+phlex-ntuple              phlex-0.4  brettviren
+phlex-gdml                main       brettviren
+hepmc-phlex               phlex-0.4  brettviren
+edep-phlex                phlex-0.4  brettviren
+edep-sim-phlex            phlex-0.4  brettviren
+dune-daq-phlex            phlex-0.4  brettviren
+dune-daq-arrow-frame-hdf  main       brettviren
+wire-cell-phlex           phlex-0.4  brettviren
+wire-cell-phlex-arrow     phlex-0.4  brettviren
+dune-geo-phlex            main       brettviren
+dune-config               phlex-0.4  brettviren
+xerosere-jobs             main       brettviren

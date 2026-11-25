@@ -101,6 +101,8 @@ def footer_html(site: Site, page: Page, stale: set[str]) -> str:
         bits.append('<span class="status placeholder">notebook: a record of work, not a presentation</span>')
     if st := page.front.get("status"):
         bits.append(f'Status: <span class="status {html.escape(str(st))}">{html.escape(str(st))}</span>')
+    if t := page.front.get("tested"):
+        bits.append(f"Tested: {html.escape(str(t))}")
     for e in track.entries(page):
         pkg = site.packages.get(e["package"])
         if pkg and pkg.root:
@@ -138,6 +140,16 @@ def build_html(site: Site, out: Path) -> int:
             if src.is_file():
                 (dest.parent / m.group(1)).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dest.parent / m.group(1))
+    # Files kept beside the pages (scripts, figures, configuration) keep their place.
+    for pkg in site.packages.values():
+        droot = pkg.root / pkg.docs if pkg.root and pkg.kind != "external" else None
+        if droot is None or not droot.is_dir():
+            continue
+        for f in droot.rglob("*"):
+            rel = f.relative_to(pkg.root).as_posix()
+            if f.is_file() and (dest_rel := site.asset(pkg.name, rel)):
+                (out / dest_rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, out / dest_rel)
     return len(pages)
 
 
