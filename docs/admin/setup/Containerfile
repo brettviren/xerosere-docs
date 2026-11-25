@@ -21,9 +21,14 @@ RUN UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin \
     uv tool install ${XERO_SOURCE}
 
 # The area and the build: the same script as every other way to install.
+# In two steps, sources then build, so that neither layer is larger than it
+# must be.  The build tree and caches are removed: the image is for running.
 COPY build-topic.sh packages.txt /opt/xerosere/setup/
 RUN XERO_ROOT=/opt/xerosere/area XEROSERE_ENV_DIR=${XEROSERE_ENV_DIR} XEROSERE_GIT=${XEROSERE_GIT} \
-    bash /opt/xerosere/setup/build-topic.sh
+    XEROSERE_NO_BUILD=1 bash /opt/xerosere/setup/build-topic.sh
+RUN XERO_ROOT=/opt/xerosere/area XEROSERE_ENV_DIR=${XEROSERE_ENV_DIR} XEROSERE_GIT=${XEROSERE_GIT} \
+    CCACHE_DISABLE=1 bash /opt/xerosere/setup/build-topic.sh \
+    && rm -rf /opt/xerosere/area/topics/*/envs/*/build/* /root/.cache
 
 # The environment: /opt/xerosere/setup.sh.
 COPY xero.sh /opt/xerosere/setup/xero.sh
