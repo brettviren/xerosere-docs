@@ -1,0 +1,76 @@
+# The external packages of xerosere, as one Spack environment.
+# Built by:  mspack ... makenv -n xerosere externals/spack.yaml
+#
+# The recipe repositories are pinned by commit, so the file is complete in
+# itself.  The first one listed wins where two provide the same package.
+#
+# Left out for now: py-torch +cuda and the GPU packages (OptiX, simphony).
+# The Wire-Cell Toolkit is therefore without torch.
+spack:
+  repos:
+    wirecell:
+      git: https://github.com/WireCell/wire-cell-spack.git
+      commit: fb106af6a49333f3f4e02411f973229a3711b766
+      paths: [spack_repo/wirecell]
+    fnal_art:
+      git: https://github.com/FNALssi/fnal_art.git
+      commit: 44d872d38b498f07e1a2fe3b4915b6ff04f02c34
+      paths: [spack_repo/fnal_art]
+    phlex:
+      git: https://github.com/brettviren/phlex-spack-recipes.git
+      commit: 1f4fdcd9563430f8d935ab322ef011e09c2805e5
+      paths: [spack_repo/phlex]
+    edep_simphony:
+      git: https://github.com/WireCell/edep-simphony-spack.git
+      commit: 4cb63d97fadf82f6a83e307192866adc055b8b2d
+      paths: [edep_simphony/spack_repo/edep_simphony]
+
+  specs:
+  # The compiler in two stages: gcc@15 built by the builder's compiler, then
+  # gcc@15 built by that.  Everything else is built by the second.
+  - group: bootstrap
+    explicit: false
+    specs:
+    - gcc@15
+
+  - group: main
+    needs: [bootstrap]
+    specs:
+    - gcc@15 %gcc@15
+    - libelf %gcc@15
+
+  - group: apps
+    needs: [main]
+    specs:
+    - root +arrow cxxstd=23 %gcc@15
+    - phlex@0.4.3 +form cxxstd=23 %gcc@15
+    - wire-cell-data@0.2.0
+    - wire-cell-toolkit@master +hdf +root ~torch ~cuda cxxstd=23 %gcc@15
+    - hepmc3 +rootio
+    - edepsim@4.3.0 cxxstd=23 %gcc@15
+    - cmake@3.31
+    - ninja
+
+  packages:
+    all:
+      require:
+      - any_of:
+        - target=x86_64_v3
+        - target=x86_64
+      providers:
+        libjsonnet: [go-jsonnet]
+        blas: [openblas]
+        lapack: [openblas]
+
+  config:
+    install_tree:
+      padded_length: 128
+
+  concretizer:
+    unify: true
+
+  view:
+    default:
+      root: view
+      group: [main, apps]
+      link: all

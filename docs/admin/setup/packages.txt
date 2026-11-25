@@ -1,5 +1,9 @@
-# The xerosere packages: NAME REF OWNER
+# The xerosere packages: NAME REF OWNER [OPTION ...]
 # OWNER is the account on the forge; the repository is OWNER/NAME.
+# Options:
+#   kind=none     data only: nothing to build
+#   spack=NAME    built here in place of the package NAME of the external
+#                 environment
 hep-units                 main       brettviren
 boost-config              main       brettviren
 hep-config                main       brettviren
@@ -12,6 +16,8 @@ dune-daq-hdf              main       brettviren
 edep-arrow                main       brettviren
 wire-cell-arrow           main       WireCell
 wire-cell-toolkit         phlex-0.4  WireCell
+wire-cell-data            dune-config-data  WireCell  kind=none
+edep-sim                  master     ClarkMcGrew  spack=edepsim
 phlexed                   phlex-0.4  brettviren
 phlex-config              phlex-0.4  brettviren
 phlex-arrow-common        phlex-0.4  brettviren

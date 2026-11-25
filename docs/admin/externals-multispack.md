@@ -37,7 +37,7 @@ CVMFS_HOST=xerosere.example.org
 
 # The oldest C library the binaries will run on, and the distribution that
 # provides it for the build.
-BASE_DISTRO=alma9
+BASE_DISTRO=alma8
 TARGET=x86_64_v3
 
 # Volumes and images of this build, apart from any other multispack build.
@@ -62,13 +62,33 @@ mspack --conf $PWD/multispack.conf COMMAND
 | 2 | `mspack ... images` | The builder image and the base images. |
 | 3 | `mspack ... bootstrap` | Spack, in the install tree. |
 | 4 | `mspack ... compiler` | The compiler, built in two stages from the distribution's. |
-| 5 | `mspack ... makenv -n xerosere spack.yaml` | The external packages, as the environment `xerosere`. |
+| 5 | `mspack ... makenv -n xerosere externals/spack.yaml` | The external packages, as the environment `xerosere`. |
 
 Each step can be run again and continues where it stopped.  Records go to
 `meta/` in the current directory.
 
-*To do: provide `spack.yaml`, the list of external packages, with its recipe
-repositories pinned.*
+`spack.yaml` is the list of external packages:
+[setup/externals/spack.yaml](setup/externals/spack.yaml).  Save it as
+`externals/spack.yaml`.  Its recipe repositories are pinned by commit.
+
+<!-- xdoc:snippet xerosere-docs:docs/admin/setup/externals/spack.yaml from="^  - group: apps" to="^    - ninja" -->
+```yaml
+- group: apps
+  needs: [main]
+  specs:
+  - root +arrow cxxstd=23 %gcc@15
+  - phlex@0.4.3 +form cxxstd=23 %gcc@15
+  - wire-cell-data@0.2.0
+  - wire-cell-toolkit@master +hdf +root ~torch ~cuda cxxstd=23 %gcc@15
+  - hepmc3 +rootio
+  - edepsim@4.3.0 cxxstd=23 %gcc@15
+  - cmake@3.31
+  - ninja
+```
+<!-- xdoc:end -->
+
+It leaves out `py-torch` and the GPU packages for now, so the Wire-Cell
+Toolkit is built without torch.
 
 ## What you have
 
