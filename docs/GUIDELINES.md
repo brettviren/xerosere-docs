@@ -16,12 +16,28 @@ question comes up twice, its answer becomes a rule here.
 ## Reader
 
 - Every page is written for one point of view, named by `view` in its front
-  matter: `design`, `admin`, `devel` or `user`.  Each view's guidelines say
-  who that reader is.
+  matter: `design`, `admin`, `devel`, `user` or `studies`.  Each view's
+  guidelines say who that reader is.
 - Write for a reader who is capable but new to this package.  Say what they
   need in order to act.  Leave out how we came to it; history belongs in the
   design view, and only where it explains a choice.
 - A page that serves two views is two pages.
+
+## Say it once
+
+The documentation is factored, not monolithic.  A document that stands alone
+must carry everything with it.  Ours need not, and must not.
+
+- Every fact has one home, in the view it belongs to.  Other pages link to
+  it.
+- A page that needs something from another view links to it and does not
+  restate it.  A study does not give installation steps.  A job page does not
+  explain what a fold is.
+- When the same explanation appears on a second page, move it to its home and
+  link from both.  When the home does not exist yet, make it, even as a
+  placeholder.
+- A link replaces the text.  Do not summarize what the target says and then
+  link to it.
 
 ## Tone and brevity
 
@@ -31,7 +47,6 @@ question comes up twice, its answer becomes a rule here.
   apologies, no filler.
 - Short pages.  A page answers one question, named by its title.  If the
   outline needs a third level of heading, split the page.
-- Say a thing once, in the place it belongs, and link to it from elsewhere.
 - Do not document what is not there.  Planned work is one line with a link to
   its issue, or nothing.
 
@@ -43,6 +58,9 @@ question comes up twice, its answer becomes a rule here.
 - Headings are sentence case, with no numbering and no closing punctuation.
 - Lists for parallel items, tables for items with the same attributes, prose
   for reasoning.
+- A page that walks through a task opens with what the reader can do at its
+  end, shows the expected result of each step, and closes with a link to the
+  next page.
 
 ## Front matter
 
@@ -64,12 +82,45 @@ tracks:
 | `view` | The point of view.  Omit only on pages that are not for readers of one view (the top index, guidelines). |
 | `status` | `placeholder`: outline only.  `draft`: content, not yet reviewed by a human.  `reviewed`: a human has read it against the code. |
 | `tracks` | The code this page describes.  A page that describes code must name it. |
+| `kind` | `notebook` for a notebook.  Omit otherwise. |
+| `notebook`, `through` | On a page made from a notebook: the notebook file, and the date of its last entry taken in. |
 
 `tracks` is how the documentation stays true.  List the smallest set of
 paths that, if changed, could make the page wrong.  `xdoc status` reports the
 page as stale when they change.  Then read the diff, correct the text, and
 run `xdoc stamp PAGE`.  Never stamp a page you have not compared with the
 diff.
+
+## Environment
+
+A page that walks the reader through a task needs software on the `PATH`,
+libraries, data, somewhere to write.  All of that enters at one point, a
+`setup.sh` that the reader sources, and nowhere else.  A reader on another
+system adapts `setup.sh` and the rest of the page applies unchanged.
+
+- Each way to install ([admin](admin/index.md)) and each way to develop
+  ([devel](devel/index.md)) provides a nominal `setup.sh`.  All of them
+  provide the same settings, listed in
+  [the environment](admin/environment.md).
+- A walk-through starts from "an environment" by linking there.  It does not
+  say which one, and does not show how to make it.
+- After that point a page uses only what the environment provides: commands
+  by name, and locations through its variables (`$XEROSERE_WORK/noise`).
+- A page that needs more, as studies often do, adds it in its own setup
+  script.  That script starts from the common settings and uses only them.
+- A setting that pages keep adding for themselves belongs in the common
+  environment.  Propose it there.
+
+No page, script or example may contain a path or host that happens to be
+valid where it was written: a home directory, a site's data disk, a machine
+name.  That is a bug, also in the nominal `setup.sh` files.  Where a concrete
+value is needed, define a convention with a default the reader can override:
+
+```sh
+export XERO_ROOT="${XERO_ROOT:-$HOME/xero}"
+```
+
+`xdoc check` reports paths that look local.
 
 ## Links
 
@@ -116,18 +167,44 @@ diff.
 - Every figure has alt text that says what it shows.
 - A figure must read on both a light and a dark background.
 
-## Names and terms
+## Concepts and terms
 
+- Concepts are explained in the design view.  Terms are defined in one place,
+  [Concepts and terms](design/concepts.md).
+- A page that depends on a few concepts may name them near its top, one line
+  each, each linking to its definition.  It does not define them.
+- One term for one thing, and one thing for one term, across all pages and
+  packages.  A term used with two meanings, or one concept under two names,
+  is a bug: record it in the list of
+  [known conflicts](design/concepts.md#known-conflicts) and resolve it.
+- A new term enters [Concepts and terms](design/concepts.md) before it is
+  used on a second page.
 - Package names are written as the repository is named, in code font on first
   use: `wire-cell-phlex`.
-- Use one term for one thing.  New terms go in the glossary (to come) before
-  they are used on a second page.
 
 ## Versions
 
 - Do not write version numbers or commit hashes in prose.  The build shows
   what each page describes.
 - "Currently", "now", "new" and "recently" go stale.  Say what is true.
+
+## Order of work and order of reading
+
+Content is found in one order and best read in another, most of all in
+studies.  The two are kept apart.
+
+- A *notebook* (`notebook.md`, front matter `kind: notebook`) is the record
+  of the work in the order it happened: dated entries, newest last, never
+  rewritten.  The rules on tone, brevity and layout do not bind a notebook.
+  The rules on environment and local paths do.
+- The *pages* beside it are the presentation, written for the reader in the
+  order that teaches.  They are rewritten from the notebook from time to
+  time, not appended to.
+- A page made from a notebook says so in its front matter (`notebook:` and
+  `through:`, the date of the last entry it takes in).  `xdoc status`
+  reports pages whose notebook has newer entries.
+- Readers are sent to pages.  A notebook is linked only as the record behind
+  a page.
 
 ## Markdown
 

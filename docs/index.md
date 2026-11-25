@@ -18,6 +18,7 @@ Choose the part written for what you want to do.
 | install the software | [Install and administer](admin/index.md) |
 | change or add code | [Develop](devel/index.md) |
 | understand how it is put together and why | [Design](design/index.md) |
+| follow or repeat an analysis | [Studies](studies/index.md) |
 
 Each package also has its own pages, listed under
 [Packages](packages/index.md).

@@ -97,6 +97,8 @@ def nav_html(site: Site, pages: list[Page], here: Page) -> str:
 
 def footer_html(site: Site, page: Page, stale: set[str]) -> str:
     bits = [f"Source: <code>{html.escape(page.address)}</code> at <code>{html.escape(page.package.version)}</code>"]
+    if page.front.get("kind") == "notebook":
+        bits.append('<span class="status placeholder">notebook: a record of work, not a presentation</span>')
     if st := page.front.get("status"):
         bits.append(f'Status: <span class="status {html.escape(str(st))}">{html.escape(str(st))}</span>')
     for e in track.entries(page):

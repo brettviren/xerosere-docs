@@ -35,5 +35,9 @@ Toolkit or Spack.
 - [Choosing](comparison.md) compares them.  State trade-offs as facts a
   reader can check (build time, disk, what can be changed), not as advice.
 - Task pages are titled by the task: "Add a Phlex module".
+- Each environment gives its `setup.sh`.  Where developing uses the same
+  environment as installing (a `xero` area is both), link to the install
+  page's script.  A development `setup.sh` provides
+  [the common environment](../admin/environment.md) and may add to it.
 
 A package's developer page is `docs/devel.md` in that package.

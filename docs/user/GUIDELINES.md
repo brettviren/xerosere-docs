@@ -29,6 +29,11 @@ read the code.  They know the physics and the shell.
   configure it.  That is the design view.
 - Building anything.
 
+## Environment
+
+A user page starts from [the environment](../admin/environment.md) and uses
+only what it provides.
+
 ## Structure of a job page
 
 1. What the job is for: one paragraph.

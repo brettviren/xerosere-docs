@@ -25,6 +25,8 @@ title = "Install and administer"
 title = "Develop"
 [views.user]
 title = "Use"
+[views.studies]
+title = "Studies"
 
 [package.xerosere-jobs]
 url = "https://github.com/brettviren/xerosere-jobs"

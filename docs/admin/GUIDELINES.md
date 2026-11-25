@@ -35,7 +35,10 @@ want to know after each step that it worked.
 4. Check the installation.
 5. Update.
 6. Remove.
-7. Problems: only ones that were seen, each with its cause.
+7. `setup.sh`: the nominal script for this way, shown from a file kept in
+   `setup/` and tested.  It provides exactly
+   [the environment](environment.md).
+8. Problems: only ones that were seen, each with its cause.
 
 Every command on an install page must have been run as written.  Name the
 host and date of the last run in the pull request, not on the page.

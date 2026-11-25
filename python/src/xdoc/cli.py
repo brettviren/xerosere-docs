@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -13,6 +14,12 @@ from . import directives, links, track
 from .model import GUIDE, MAIN, Site, cache_dir, git
 
 STATUSES = ("placeholder", "draft", "reviewed")
+# Paths that are valid only where the text was written.
+LOCAL = re.compile(r"(/home/[a-z_][\w.-]*|/Users/[\w.-]+|/nfs/[\w./-]*|/data/\d[\w./-]*|/scratch/[\w./-]+)")
+
+
+def local_paths(text: str) -> list[tuple[int, str]]:
+    return [(n, m.group(1)) for n, line in enumerate(text.split("\n"), 1) for m in LOCAL.finditer(line)]
 
 
 @click.group(context_settings={"help_option_names": ["-h", "--help"]})
@@ -77,6 +84,7 @@ def status(load, diff):
     tracked = sum(1 for p in site.pages if track.entries(p))
     click.echo(f"{tracked} of {len(site.pages)} pages track code; "
                f"{sum(f.level == 'stale' for f in found)} stale, "
+               f"{sum(f.level == 'behind' for f in found)} behind their notebook, "
                f"{sum(f.level == 'unstamped' for f in found)} unstamped, "
                f"{sum(f.level == 'error' for f in found)} errors")
 
@@ -129,10 +137,14 @@ def check(load):
     errors, warnings = [], []
     for page in site.pages:
         own = page.package.name == MAIN or page.front
+        notebook = page.front.get("kind") == "notebook"
+        if own:
+            errors += [f"{page.address}:{n}: local path '{hit}' (use the environment's variables)"
+                       for n, hit in local_paths(page.file.read_text())]
         if own and not page.is_guide:
             if "title" not in page.front:
                 errors.append(f"{page.address}: front matter has no title")
-            if page.front.get("status") not in STATUSES:
+            if not notebook and page.front.get("status") not in STATUSES:
                 errors.append(f"{page.address}: status must be one of {', '.join(STATUSES)}")
             if (v := page.front.get("view")) and v not in site.views:
                 errors.append(f"{page.address}: unknown view '{v}'")
@@ -141,6 +153,9 @@ def check(load):
         _, changed, errs = directives.expand(site, page, page.file.read_text())
         errors += errs
         warnings += [f"{c}: generated text is out of date (xdoc sync)" for c in changed]
+    for script in sorted((site.root / "docs").rglob("*.sh")):
+        errors += [f"{script.relative_to(site.root)}:{n}: local path '{hit}'"
+                   for n, hit in local_paths(script.read_text())]
     for f in track.status(site):
         (errors if f.level == "error" else warnings).append(f"{f.page.address}: [{f.package}] {f.level}: {f.detail}")
     for name, p in site.packages.items():

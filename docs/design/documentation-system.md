@@ -35,7 +35,8 @@ package appears in the site before it adopts these conventions.
 
 ## Views
 
-A view is a reader's point of view: `design`, `admin`, `devel`, `user`.  A
+A view is a reader's point of view: `design`, `admin`, `devel`, `user`,
+`studies`.  A
 page belongs to one view, set in its front matter.  The general pages of a
 view are a directory here.  A package's page for a view stays in the
 package, and the view's index lists it through a generated region:
@@ -120,6 +121,29 @@ forge and in the build.
 
 *To do: select a function or class by name (`symbol=`), using a parser.*
 
+## Environment and local paths
+
+Pages that run things assume one [environment](../admin/environment.md),
+provided by a `setup.sh` for each way to install or develop.  The nominal
+scripts are files under `docs/admin/setup/`, shown on pages as snippets, so
+that they can be run and tested.  `xdoc check` reports, in pages and in those
+scripts, paths that are valid only where they were written.
+
+*To do: run each nominal `setup.sh` in a test.*
+
+## Notebooks
+
+Work is recorded in the order it happens in a notebook (`kind: notebook`,
+dated `##` entries).  The pages a reader is sent to are rewritten from it.
+Such a page names its notebook and the date of the last entry it takes in
+(`notebook:`, `through:`), and `xdoc status` reports it as *behind* when the
+notebook has later entries.  The rules are in the
+[general guidelines](../GUIDELINES.md) and those of the
+[studies view](../studies/GUIDELINES.md).
+
+*To do: a command that gives a model what it needs to rewrite the pages: the
+guidelines, the entries after `through`, the pages.*
+
 ## Links
 
 Relative links work as on a forge.  `xdoc:PACKAGE/PATH` names a file in
@@ -146,7 +170,7 @@ mathematics, search.*
 
 ### Markdown is the source format
 
-Proposed, not yet confirmed by the maintainer.
+Accepted by the maintainer, 2026-11-25.
 
 The choice was between Markdown, Org, and both.  What decided it:
 

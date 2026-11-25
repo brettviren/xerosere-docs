@@ -25,7 +25,7 @@ from .model import FRONT, Page, Site, git
 class Finding:
     page: Page
     package: str
-    level: str      # stale | unstamped | error
+    level: str      # stale | behind | unstamped | error
     detail: str
     at: str = ""
     paths: tuple[str, ...] = ()
@@ -41,9 +41,31 @@ def entries(page: Page) -> list[dict]:
     return out
 
 
+ENTRY = re.compile(r"^## +(\d{4}-\d{2}-\d{2})\b", re.M)
+
+
+def notebook_lag(page: Page) -> Finding | None:
+    """A page made from a notebook that has entries newer than ``through``."""
+    name = page.front.get("notebook")
+    if not name:
+        return None
+    nb = page.file.parent / str(name)
+    if not nb.is_file():
+        return Finding(page, page.package.name, "error", f"notebook {name} not found")
+    through = str(page.front.get("through") or "")
+    newer = sorted(d for d in ENTRY.findall(nb.read_text()) if d > through)
+    if newer:
+        return Finding(page, page.package.name, "behind",
+                       f"notebook {name} has {len(newer)} entries after {through or 'the start'} "
+                       f"({newer[0]} .. {newer[-1]})")
+    return None
+
+
 def status(site: Site) -> list[Finding]:
     found: list[Finding] = []
     for page in site.pages:
+        if lag := notebook_lag(page):
+            found.append(lag)
         for e in entries(page):
             pkg = site.packages.get(e["package"])
             if pkg is None or pkg.root is None:

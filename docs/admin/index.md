@@ -19,6 +19,8 @@ one compiler or several).*
 | in a container | [Containers](container.md) |
 | the official DUNE builds | [Official DUNE builds](dune-official.md) |
 
+After any of them, [the environment](environment.md) is the same.
+
 ## Installing single packages
 
 <!-- xdoc:index view=admin -->
