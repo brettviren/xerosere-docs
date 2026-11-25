@@ -74,3 +74,8 @@ spack:
       root: view
       group: [main, apps]
       link: all
+      # PROVISIONAL.  The compiler built by 'mspack compiler' has its own
+      # zstd and zlib-ng, and the packages get a second build of each.  One
+      # view cannot hold both, so the compiler's are left out, here by hash.
+      # The hashes hold only for this exact build: this needs a proper fix.
+      exclude: ['zstd/5tz5p3i', 'zlib-ng/bo3rhzu']

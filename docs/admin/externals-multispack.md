@@ -2,7 +2,7 @@
 title: Build the external packages with multispack
 viewpoint: admin
 status: draft
-tested: "2026-11-25: each mspack command checked with --dry-run under this configuration. Not yet run for real. The environment file is not yet provided."
+tested: "2026-11-25: steps 1 to 5 run from empty volumes on one host. Times: images 138 s, bootstrap 16 s, compiler 2572 s, environment about 25 min. Step 5 needed --no-check and a provisional exclude in spack.yaml (see Problems). The image step is not yet verified."
 ---
 
 # Build the external packages with multispack
@@ -15,8 +15,6 @@ podman volume, at a fixed path, and optionally an image that holds it.
 You need: Linux on x86_64, podman, git, [uv](https://docs.astral.sh/uv/),
 network access, and disk and time to be measured.
 
-*Draft.  The steps are those multispack documents.  They have not yet been
-run from start to finish as written here.*
 
 ## Install multispack
 
@@ -89,6 +87,19 @@ Each step can be run again and continues where it stopped.  Records go to
 
 It leaves out `py-torch` and the GPU packages for now, so the Wire-Cell
 Toolkit is built without torch.
+
+## Problems
+
+- Step 5 stops at a check, "missing 1 external dependency prefix", naming a
+  second `gcc@12` that is not installed.  Everything it needs is there:
+  `makenv --no-check` goes on.
+- Step 5 then fails to make the view, "two specs project to the same
+  prefix", for `zstd`.  The compiler has its own `zstd` and `zlib-ng` and the
+  packages get a second build of each.  The `exclude` in `spack.yaml` leaves
+  the compiler's out of the view.  It names them by hash, which holds only
+  for this exact build.  *To do: a fix that does not.*
+- Do not share the cache volume of another multispack build: the compiler
+  step then picks up a compiler from the cache and fails.
 
 ## What you have
 
