@@ -2,7 +2,7 @@
 title: Build the external packages with multispack
 viewpoint: admin
 status: draft
-tested: "2026-11-25: steps 1 to 5 run from empty volumes on one host. Times: images 138 s, bootstrap 16 s, compiler 2572 s, environment about 25 min. Step 5 needed --no-check and a provisional exclude in spack.yaml (see Problems). The image step run as shown: 234 s, 21.6 GB."
+tested: "2026-11-25: steps 1 to 5 run from empty volumes on one host. Times: images 138 s, bootstrap 16 s, compiler 2572 s, environment about 25 min. Step 5 needed --no-check and a provisional exclude in spack.yaml (see Problems). The image step run as shown: 237 s, 22.5 GB."
 ---
 
 # Build the external packages with multispack
@@ -115,11 +115,12 @@ container that mounts the volume at `/cvmfs`.
 
 ```sh
 mspack --conf $PWD/multispack.conf image --env xerosere -b alma9-devel --no-bootstrap \
-    --tag localhost/xerosere/externals:1
+    --compilers all --tag localhost/xerosere/externals:1
 ```
 
 The image holds the environment at the same path, with the compiler and
 Spack.  `-b alma9-devel` puts it on a newer base than the one it was built
 on, which the packages allow.  `--no-bootstrap` leaves out Spack's solver:
-the image is for using the packages, not for adding to them.  It took four
-minutes and is 22 GB.  [The container](container.md) is built on it.
+the image is for using the packages, not for adding to them.  `--compilers
+all` keeps every compiler: ROOT needs the one it was built with when it makes
+a dictionary.  It took four minutes and is 22.5 GB.  [The container](container.md) is built on it.
