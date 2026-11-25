@@ -76,7 +76,7 @@ fi
 #  - wire-cell-data goes on WIRECELL_PATH ahead of the environment's copy.
 #  - The GDML files of dunecore go on GDML_PATH.
 if ! grep -q WITH_JSONNET_LIBS "topics/$XERO_TOPIC/topic.toml"; then
-torch="$(ls -d "$view"/lib/python3*/site-packages/torch/share/cmake/Torch 2>/dev/null | head -1)"
+torch="$(ls -d "$view"/lib/python3*/site-packages/torch/share/cmake/Torch 2>/dev/null | head -1 || true)"
 cat >> "topics/$XERO_TOPIC/topic.toml" <<EOF
 
 [env.$XERO_ENV.cmake]
