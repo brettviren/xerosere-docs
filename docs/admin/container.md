@@ -2,7 +2,7 @@
 title: Build a container
 viewpoint: admin
 status: draft
-tested: "2026-11-25: not yet built as written. Tested apart: podman build and run with volumes and bind mounts; build-topic.sh in a container (five packages)."
+tested: "2026-11-25: image built with this Containerfile on the externals image and spdir, morse and noise run in it. The package repositories came from local copies added to the build, not from the forge; a build from the forge is still to be run."
 ---
 
 # Build a container
@@ -34,7 +34,10 @@ podman build -t localhost/xerosere/xerosere:1 -f Containerfile .
 ```
 
 The build installs `uv` and `xero` in the image, runs the common build
-script against the external environment, and installs the `setup.sh`.
+script against the external environment, and installs the `setup.sh`.  It
+fetches the sources in one step and builds in the next, then removes the
+build tree: the image is for running jobs.  The image is about 26 GB, of
+which the external packages are 22.5 GB.
 
 Where the pieces come from can be changed with `--build-arg`:
 
@@ -42,7 +45,7 @@ Where the pieces come from can be changed with `--build-arg`:
 |---|---|
 | `EXTERNALS` | The image of external packages to build on. |
 | `XERO_SOURCE` | What `uv tool install` is given for `xero`. |
-| `XEROSERE_GIT` | Where the package repositories are.  A directory of mirrors can be mounted for the build with `-v`. |
+| `XEROSERE_GIT` | Where the package repositories are. |
 | `XEROSERE_ENV_DIR` | The environment directory inside the externals image. |
 
 ## Run it
@@ -57,7 +60,11 @@ podman run --rm -it -v $HOME/xerosere-work:/work localhost/xerosere/xerosere:1 b
 ```sh
 source /opt/xerosere/setup.sh
 xsj list
+cd $XEROSERE_WORK
+xsj noise
 ```
+
+The files the job writes are in `$HOME/xerosere-work` on the host.
 
 ## setup.sh
 
@@ -74,6 +81,19 @@ source /opt/xerosere/setup/xero.sh
 
 It sets where things are in the image and then uses
 [the setup.sh of any xero area](xero-native.md#setupsh).
+
+## Problems
+
+- "no space left on device" while the build saves a step, naming a file under
+  `/var/tmp`: podman stages each layer there, whatever `TMPDIR` says (seen
+  with podman 4.3).  The largest layer of this build needs about 3 GB free in
+  `/var/tmp`.
+- `unknown pseudo-op: .base64` while compiling: the build is using the gcc of
+  the environment's view, which takes the system's assembler.  The build
+  script uses the compiler named by `MSPACK_GCC_PREFIX` when the image sets
+  it.
+- `does not contain a GCC installation` while making a ROOT dictionary: the
+  externals image was made without `--compilers all`.
 
 ## Update
 

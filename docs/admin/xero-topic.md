@@ -2,7 +2,7 @@
 title: Build the xerosere packages with xero
 viewpoint: admin
 status: draft
-tested: "2026-11-25: build-topic.sh run twice in a container for the first five packages, against an older external environment. The full package list is not yet tested."
+tested: "2026-11-25: build-topic.sh built all packages inside the container image (232 build steps), and set up all sources from the forge on a host. Not yet run from the forge to a finished build in one go."
 ---
 
 # Build the xerosere packages with xero
@@ -46,6 +46,11 @@ XERO_ROOT="${XERO_ROOT:-$HOME/xero}"                    # the area to make
 XERO_TOPIC="${XERO_TOPIC:-xerosere}"                    # the topic to make in it
 XERO_ENV="${XERO_ENV:-gcc15}"                           # the name the area gives the environment
 XEROSERE_GIT="${XEROSERE_GIT:-https://github.com}"      # where the package repositories are
+# The compiler, if not the gcc and g++ of the environment's view.  An image made
+# by "mspack image" names its compiler in MSPACK_GCC_PREFIX: that one comes
+# with its own assembler and linker, which the code it compiles needs.
+XEROSERE_CC="${XEROSERE_CC:-${MSPACK_GCC_PREFIX:+$MSPACK_GCC_PREFIX/bin/gcc}}"
+XEROSERE_CXX="${XEROSERE_CXX:-${MSPACK_GCC_PREFIX:+$MSPACK_GCC_PREFIX/bin/g++}}"
 XEROSERE_PACKAGES="$(realpath "${XEROSERE_PACKAGES:-$(dirname "$0")/packages.txt}")"
 ```
 <!-- xdoc:end -->
@@ -57,6 +62,8 @@ XEROSERE_PACKAGES="$(realpath "${XEROSERE_PACKAGES:-$(dirname "$0")/packages.txt
 | `XERO_TOPIC`, `XERO_ENV` | The names of the topic and of the environment inside the area. |
 | `XEROSERE_GIT` | Where the package repositories are: a forge, or a directory of mirrors. |
 | `XEROSERE_PACKAGES` | The list of packages to build. |
+| `XEROSERE_CC`, `XEROSERE_CXX` | The compilers, if not those of the environment's view.  Default: those of `MSPACK_GCC_PREFIX`, when set. |
+| `XEROSERE_NO_BUILD` | Set it to stop after the sources are in place. |
 
 ## What the script does
 
@@ -78,6 +85,8 @@ cat >> xero.toml <<EOF
 profile = "view"
 cxx_standard = "23"
 build_type = "Release"
+${XEROSERE_CC:+cc = \"$XEROSERE_CC\"}
+${XEROSERE_CXX:+cxx = \"$XEROSERE_CXX\"}
 
 [envs.$XERO_ENV.prepend]
 PHLEX_PLUGIN_PATH = ["{install}/lib"]
@@ -126,8 +135,9 @@ It adds the settings of the build:
 #    environment has it) in the environment.
 #  - wire-cell-data goes on WIRECELL_PATH ahead of the environment's copy.
 #  - The GDML files of dunecore go on GDML_PATH.
+#  - The Python tools (xsj) get a Python of their own, whatever the system's.
 if ! grep -q WITH_JSONNET_LIBS "topics/$XERO_TOPIC/topic.toml"; then
-torch="$(ls -d "$view"/lib/python3*/site-packages/torch/share/cmake/Torch 2>/dev/null | head -1)"
+torch="$(ls -d "$view"/lib/python3*/site-packages/torch/share/cmake/Torch 2>/dev/null | head -1 || true)"
 cat >> "topics/$XERO_TOPIC/topic.toml" <<EOF
 
 [env.$XERO_ENV.cmake]
@@ -140,6 +150,9 @@ ${torch:+Torch_DIR = \"$torch\"}
 [env.$XERO_ENV.prepend]
 WIRECELL_PATH = ["{source}/wire-cell-data"]
 GDML_PATH = ["{refs}/dunecore/dunecore/Geometry/gdml"]
+
+[python]
+python = "3.12"
 EOF
 fi
 ```
