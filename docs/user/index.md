@@ -17,6 +17,7 @@ output.
 
 <!-- xdoc:index viewpoint=user -->
 - [xerosere-jobs: The command line of the standard jobs](xdoc:xerosere-jobs/docs/cli.md)
+- [xerosere-jobs: The morse job](xdoc:xerosere-jobs/docs/jobs/morse.md)
 - [xerosere-jobs: The noise job](xdoc:xerosere-jobs/docs/jobs/noise.md)
 - [xerosere-jobs: The spdir job](xdoc:xerosere-jobs/docs/jobs/spdir.md)
 - [xerosere-jobs: The output file of a standard job](xdoc:xerosere-jobs/docs/output.md)
