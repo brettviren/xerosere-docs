@@ -1,6 +1,6 @@
 ---
 title: Official DUNE builds
-view: admin
+viewpoint: admin
 status: placeholder
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Install with xero and multispack
-view: admin
+viewpoint: admin
 status: placeholder
 ---
 

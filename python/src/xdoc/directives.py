@@ -15,8 +15,8 @@ Directives:
 ``snippet PACKAGE:PATH [anchor=NAME | from=REGEX [to=REGEX]] [lang=L]``
     Source text from a file in a package, as a fenced code block.
 
-``index view=VIEW [kind=KIND]``
-    A list of links to every package page with that ``view`` in its front
+``index viewpoint=VIEW [kind=KIND]``
+    A list of links to every package page with that ``viewpoint`` in its front
     matter.
 """
 
@@ -93,10 +93,10 @@ def snippet(site: Site, page: Page, pos: list[str], kw: dict[str, str]) -> str:
 
 
 def index(site: Site, page: Page, pos: list[str], kw: dict[str, str]) -> str:
-    view = kw.get("view")
+    viewpoint = kw.get("viewpoint")
     rows = []
     for p in sorted(site.pages, key=lambda p: (p.package.name, p.site)):
-        if p.package.name == MAIN or p.is_guide or p.front.get("view") != view:
+        if p.package.name == MAIN or p.is_guide or p.front.get("viewpoint") != viewpoint:
             continue
         if "kind" in kw and p.package.kind != kw["kind"]:
             continue

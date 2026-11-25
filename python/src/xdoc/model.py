@@ -134,8 +134,8 @@ class Site:
         return site
 
     @property
-    def views(self) -> list[str]:
-        return list(self.cfg.get("views", {}))
+    def viewpoints(self) -> list[str]:
+        return list(self.cfg.get("viewpoints", {}))
 
     def _collect(self) -> None:
         for pkg in self.packages.values():
@@ -184,10 +184,10 @@ class Site:
             walk(self.root.resolve(), target)
             return chain
         # A file in another package: the top-level rules, the rules of its
-        # view, the rules for per-package docs, then the package's own.
+        # viewpoint, the rules for per-package docs, then the package's own.
         chain.append(self.root / "docs" / GUIDE)
-        view = split_front(target.read_text())[0].get("view") if target.is_file() else None
-        for extra in ([self.root / "docs" / view / GUIDE] if view else []) + [self.root / "docs/packages" / GUIDE]:
+        viewpoint = split_front(target.read_text())[0].get("viewpoint") if target.is_file() else None
+        for extra in ([self.root / "docs" / viewpoint / GUIDE] if viewpoint else []) + [self.root / "docs/packages" / GUIDE]:
             if extra.is_file():
                 chain.append(extra)
         walk(own.root.resolve(), target)

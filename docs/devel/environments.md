@@ -1,6 +1,6 @@
 ---
 title: Development environments
-view: devel
+viewpoint: devel
 status: placeholder
 ---
 

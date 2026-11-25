@@ -1,6 +1,6 @@
 ---
 title: The standard jobs
-view: user
+viewpoint: user
 status: placeholder
 ---
 

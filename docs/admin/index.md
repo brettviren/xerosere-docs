@@ -1,6 +1,6 @@
 ---
 title: Install and administer
-view: admin
+viewpoint: admin
 status: placeholder
 ---
 
@@ -23,6 +23,6 @@ After any of them, [the environment](environment.md) is the same.
 
 ## Installing single packages
 
-<!-- xdoc:index view=admin -->
+<!-- xdoc:index viewpoint=admin -->
 *(nothing yet)*
 <!-- xdoc:end -->

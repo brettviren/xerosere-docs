@@ -1,6 +1,6 @@
 ---
 title: Install with xero and a native Spack
-view: admin
+viewpoint: admin
 status: placeholder
 ---
 
@@ -29,7 +29,8 @@ The rest of the file needs no change:
 ```bash
 eval "$(cd "$XERO_ROOT" && xero env -t "$XERO_TOPIC")" || return 1
 
-# What every xerosere setup.sh provides (docs/admin/environment.md):
+# Names used by the documentation only; no xerosere package reads them
+# (docs/admin/environment.md):
 export XEROSERE_PREFIX="$XERO_INSTALL"          # where the xerosere packages are installed
 mkdir -p "$XEROSERE_WORK"
 ```

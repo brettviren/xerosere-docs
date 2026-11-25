@@ -1,6 +1,6 @@
 ---
 title: Studies
-view: studies
+viewpoint: studies
 status: placeholder
 ---
 
@@ -15,6 +15,6 @@ To follow one you need [an environment](../admin/environment.md).
 
 ## Studies kept in the packages
 
-<!-- xdoc:index view=studies -->
+<!-- xdoc:index viewpoint=studies -->
 *(nothing yet)*
 <!-- xdoc:end -->

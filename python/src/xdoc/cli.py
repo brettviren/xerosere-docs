@@ -41,15 +41,15 @@ def packages(load):
 
 
 @main.command()
-@click.option("-v", "--view", help="Only pages of this view.")
+@click.option("-v", "--viewpoint", help="Only pages of this viewpoint.")
 @click.pass_obj
-def pages(load, view):
-    """List every page: site path, status, view, source address."""
+def pages(load, viewpoint):
+    """List every page: site path, status, viewpoint, source address."""
     site = load()
     for p in _build.order(site):
-        if view and p.front.get("view") != view:
+        if viewpoint and p.front.get("viewpoint") != viewpoint:
             continue
-        click.echo(f"{p.site:60} {str(p.front.get('status', '-')):12} {str(p.front.get('view', '-')):7} {p.address}")
+        click.echo(f"{p.site:60} {str(p.front.get('status', '-')):12} {str(p.front.get('viewpoint', '-')):7} {p.address}")
 
 
 @main.command()
@@ -146,8 +146,8 @@ def check(load):
                 errors.append(f"{page.address}: front matter has no title")
             if not notebook and page.front.get("status") not in STATUSES:
                 errors.append(f"{page.address}: status must be one of {', '.join(STATUSES)}")
-            if (v := page.front.get("view")) and v not in site.views:
-                errors.append(f"{page.address}: unknown view '{v}'")
+            if (v := page.front.get("viewpoint")) and v not in site.viewpoints:
+                errors.append(f"{page.address}: unknown viewpoint '{v}'")
         # A page not yet under these conventions (no front matter) only warns.
         (errors if own else warnings).extend(links.check(site, page))
         _, changed, errs = directives.expand(site, page, page.file.read_text())

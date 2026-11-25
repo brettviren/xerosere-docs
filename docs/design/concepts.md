@@ -1,6 +1,6 @@
 ---
 title: Concepts and terms
-view: design
+viewpoint: design
 status: draft
 ---
 
@@ -23,6 +23,7 @@ Defined by Phlex.  See the
 |---|---|
 | data product | A value an algorithm makes or takes.  Identified by its creator, suffix, layer and stage. |
 | data layer | A level in the hierarchy the data is organized by, such as `job`, `run`, `event`. |
+| job layer | The outermost data layer.  It has one data cell, which lasts for the whole run of the program. |
 | data cell | One member of a layer: one event, one run, the job. |
 | algorithm | A function registered with Phlex.  Its kind says how it is called. |
 | provider | An algorithm that brings a product in from outside the graph. |
@@ -47,7 +48,8 @@ Defined by Phlex.  See the
 | `phlexed` | The `phlex` command with Jsonnet TLAs. |
 | detector | A detector by its canonical name: `pdhd`, `pdsp`, `pdvd`, `fdhd`, `fdvd`. |
 | variant | A named alternative description of one detector, such as a reduced geometry. |
-| standard job | A task a user runs by name with `xsj`: a workflow with a common command line. |
+| job | A task a user runs by name with `xsj`: a workflow with a common command line.  In full, a *standard job*. |
+| detector object | The data that describes one detector to a job, in a schema common to all detectors. |
 
 ## Wire-Cell in Phlex
 
@@ -55,6 +57,7 @@ Defined by Phlex.  See the
 |---|---|
 | component | A Wire-Cell Toolkit object made by name and configured from data.  Defined by WCT. |
 | Wire-Cell graph | Components joined into a data-flow graph.  Defined by WCT. |
+| Wire-Cell configuration | The Jsonnet that defines the components and graph of one island. |
 | island | A Wire-Cell graph run inside one Phlex algorithm.  Phlex sees one transform. |
 | boundary | The components at the edge of an island that take Phlex products in and give them back. |
 | shape | The types an island takes and gives, such as depo set to frame.  One plugin serves each shape. |
@@ -71,6 +74,7 @@ Defined by Phlex.  See the
 | table group | The Arrow form of one product: a type name and one or more tables. |
 | tap | A module that converts chosen products to table groups so that they are written. |
 | address | Where a product is in an output file.  Built from its cell, stage, creator and suffix. |
+| round trip | Writing products to a file and reading them back with the same data layers and identities. |
 
 ## Geometry
 
@@ -83,24 +87,24 @@ Defined by Phlex.  See the
 
 | term | meaning |
 |---|---|
-| view | A reader's point of view, by which pages are organized: design, admin, devel, user, studies. |
+| viewpoint | A kind of reader, by which pages are organized: design, admin, devel, user, studies. |
 | notebook | The record of a piece of work in the order it happened. |
 | environment | What a shell must provide to run xerosere.  See [the environment](../admin/environment.md). |
 
 ## Known conflicts
 
 Terms used with more than one meaning, or one thing under more than one
-name.  Each is a bug.  The last column is the proposed resolution, and where
-there is none, one is wanted.
+name.  Each is a bug.  The resolution is usually an adjective.  It may be
+dropped where the context leaves no doubt, and never on first use in a page.
 
-| term | meanings in use | resolution |
+| term | meanings in use | say |
 |---|---|---|
-| layer | A Phlex data layer.  A layer of packages in [the design](index.md). | Say "data layer" for the first, always. |
+| job | A task run with `xsj`.  The outermost Phlex data layer.  A Wire-Cell graph and its configuration. | "Job" alone is the first, in full "standard job".  The second is always "job layer".  The third is an "island" and its "Wire-Cell configuration": inside Phlex there is no Wire-Cell job. |
+| view | A kind of reader of this documentation.  A directory in which Spack links installed packages.  A wire plane as one projection of the detector volume. | "Viewpoint" for the first.  "Spack view" or "view directory" for the second.  "Tomographic view" for the third. |
+| layer | A Phlex data layer.  A layer of packages in [the design](index.md). | "Data layer" for the first, or its name: "job layer", "event layer".  "Package layer" for the second. |
 | module | A configured Phlex plugin.  A CMake `MODULE` library.  A Python module.  An art module, in what readers bring. | "Module" alone means the Phlex one.  Qualify the others. |
-| source | A Phlex provider.  A Wire-Cell source component.  Source code.  A `xero` source. | Say "provider" for Phlex and "source component" for WCT. |
-| job | The Phlex `job` data layer.  A standard job.  A Wire-Cell job configuration. | Wanted. |
-| view | A documentation view.  A Spack view.  A wire-plane view (U, V, W). | Say "plane" for wires.  Wanted for the other two. |
-| variant | A detector variant.  A Spack variant. | Say "detector variant" and "Spack variant". |
-| stage | A Phlex product stage.  A step of a processing chain. | Say "step" for the second. |
+| source | A Phlex provider.  A Wire-Cell source component.  Source code.  A `xero` source. | "Provider" for Phlex and "source component" for WCT. |
+| variant | A detector variant.  A Spack variant. | "Detector variant" and "Spack variant". |
+| stage | A Phlex product stage.  A step of a processing chain. | "Step" for the second. |
 | tap, converter | The module that converts products for output is called both. | "Tap" for the module, "converter" for the function inside it. (?) |
 | island, executor | The Wire-Cell graph inside a Phlex algorithm, and the object that runs it. | "Island" in documentation.  "Executor" only as a class name. |

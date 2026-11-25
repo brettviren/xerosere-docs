@@ -1,6 +1,6 @@
 ---
 title: Design
-view: design
+viewpoint: design
 status: draft
 ---
 
@@ -12,7 +12,7 @@ whether a package is the right place for something, or before changing one.
 Xerosere is a set of small packages for running DUNE simulation and
 reconstruction in [Phlex](../packages/phlex/index.md).  Phlex provides the
 workflow.  The Wire-Cell Toolkit and edep-sim provide physics that already
-exists.  Apache Arrow and HDF5 carry the data.  The xerosere packages are
+exists.  Apache Arrow carries the data, and files are HDF5 for now.  The xerosere packages are
 what joins these, plus the configuration and the jobs.
 
 - [Philosophy](philosophy.md): the principles the packages share.
@@ -51,10 +51,10 @@ that it cannot drift.*
 4. Folds make results that span many cells, such as a spectrum over all
    events.
 5. Taps turn the products worth keeping into Arrow tables.
-6. One output module writes them to an HDF5 file.
+6. One output module writes them to a file.
 
 ## Design pages of the packages
 
-<!-- xdoc:index view=design -->
+<!-- xdoc:index viewpoint=design -->
 - [xerosere-jobs: Design of xerosere-jobs](xdoc:xerosere-jobs/docs/design.md)
 <!-- xdoc:end -->

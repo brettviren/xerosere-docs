@@ -15,22 +15,22 @@ question comes up twice, its answer becomes a rule here.
 
 ## Reader
 
-- Every page is written for one point of view, named by `view` in its front
-  matter: `design`, `admin`, `devel`, `user` or `studies`.  Each view's
+- Every page is written for one point of viewpoint, named by `viewpoint` in its front
+  matter: `design`, `admin`, `devel`, `user` or `studies`.  Each viewpoint's
   guidelines say who that reader is.
 - Write for a reader who is capable but new to this package.  Say what they
   need in order to act.  Leave out how we came to it; history belongs in the
-  design view, and only where it explains a choice.
-- A page that serves two views is two pages.
+  design viewpoint, and only where it explains a choice.
+- A page that serves two viewpoints is two pages.
 
 ## Say it once
 
 The documentation is factored, not monolithic.  A document that stands alone
 must carry everything with it.  Ours need not, and must not.
 
-- Every fact has one home, in the view it belongs to.  Other pages link to
+- Every fact has one home, in the viewpoint it belongs to.  Other pages link to
   it.
-- A page that needs something from another view links to it and does not
+- A page that needs something from another viewpoint links to it and does not
   restate it.  A study does not give installation steps.  A job page does not
   explain what a fold is.
 - When the same explanation appears on a second page, move it to its home and
@@ -67,7 +67,7 @@ must carry everything with it.  Ours need not, and must not.
 ```yaml
 ---
 title: The noise job
-view: user
+viewpoint: user
 status: placeholder
 tracks:
   - package: xerosere-jobs
@@ -79,7 +79,7 @@ tracks:
 | field | meaning |
 |---|---|
 | `title` | The page title. |
-| `view` | The point of view.  Omit only on pages that are not for readers of one view (the top index, guidelines). |
+| `viewpoint` | The point of viewpoint.  Omit only on pages that are not for readers of one viewpoint (the top index, guidelines). |
 | `status` | `placeholder`: outline only.  `draft`: content, not yet reviewed by a human.  `reviewed`: a human has read it against the code. |
 | `tracks` | The code this page describes.  A page that describes code must name it. |
 | `kind` | `notebook` for a notebook.  Omit otherwise. |
@@ -169,7 +169,7 @@ export XERO_ROOT="${XERO_ROOT:-$HOME/xero}"
 
 ## Concepts and terms
 
-- Concepts are explained in the design view.  Terms are defined in one place,
+- Concepts are explained in the design viewpoint.  Terms are defined in one place,
   [Concepts and terms](design/concepts.md).
 - A page that depends on a few concepts may name them near its top, one line
   each, each linking to its definition.  It does not define them.

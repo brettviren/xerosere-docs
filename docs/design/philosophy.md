@@ -1,6 +1,6 @@
 ---
 title: Philosophy
-view: design
+viewpoint: design
 status: draft
 ---
 
@@ -75,24 +75,51 @@ only at boundaries keeps the cost where the benefit is.
 Shows in: `wire-cell-arrow` and `edep-arrow`, which own the schemas, and the
 taps that convert products on their way to output.
 
-## One output file, one address scheme
+## A file gives back what was written
 
-A job writes one HDF5 file.  Every product in it is found by the same kind of
-address, built from the Phlex identity of the product.
+A file written by a job holds the data products together with the data layer
+hierarchy they were made in.  Read by a later job, it reproduces that
+hierarchy and those products as they were when the file was written.  Write
+then read is a round trip.
 
-Reason: a reader who knows the scheme can find anything in any job's output,
-and tools can be written once.
+Reason: a job can then be split at any point into two, and a later job needs
+to know nothing of the earlier one beyond its products.
 
-## Configuration is data
+Files that something else wrote are a different case.  Raw DAQ data is
+written by the DAQ in its own layout, so a provider written for that layout
+reads it and builds the data layers from it.
 
-Configuration is Jsonnet that evaluates to plain data.  What describes a
-detector is separate from what describes a job.  A job is a function of a
-few named parameters, and the detector is one of them.
+Shows in: `phlex-arrow-hdf` for our own files, `dune-daq-phlex` for DAQ
+files.
 
-Reason: the same job runs on any detector, a detector is described once, and
-a job can be run and varied without editing files.
+## The file format is not ours to choose
 
-Shows in: `dune-config`, and the job configurations in `xerosere-jobs`.
+The file format is a technology behind an interface, not a decision of
+xerosere.  The packages write HDF5 today because that is what they have.
+DUNE plans to use RNTuple, written through the FORM library that Phlex
+optionally provides.
+
+So the packages keep the format in the thinnest layer they can: products
+become Arrow tables first, and one small package per format puts tables in
+files.  The open problem is the join between Arrow and RNTuple through FORM.
+
+Reason: what is learned here must carry over when the format changes.
+
+## A job does not know its detector
+
+The configuration of a job is independent of any detector.  It takes the
+detector as a parameter: one object that describes it.  That object follows
+one schema, the same for every detector.
+
+Reason: a job written once runs on every detector, and a detector described
+once serves every job.  A difference between detectors has one place to
+live, the detector object, and cannot hide in a job.
+
+Configuration is Jsonnet and evaluates to plain data, so the detector object
+can be inspected and checked against the schema apart from any job.
+
+Shows in: `dune-config`, where job configurations are functions of a
+detector object, and the job configurations in `xerosere-jobs`.
 
 ## Geometry is a data product
 
@@ -113,17 +140,9 @@ and mistakes can only happen at the edges.
 
 Shows in: [`hep-units`](xdoc:hep-units/docs/philosophy.md).
 
-## C++ for processing, Python at the edges
-
-Processing is C++, in Phlex algorithms.  Python starts jobs and draws
-results.
-
-Reason: processing must be part of the graph to be scheduled, traced and
-written with everything else.
-
 ## One command for jobs
 
-Every standard job runs through one command with the same options for the
+Every job runs through one command with the same options for the
 same things: detector, input, output, logging.
 
 Reason: a user who has run one job can run the next.

@@ -5,7 +5,7 @@ the DUNE packages built around them.
 
 This repository holds
 
-- the general documentation, organized by the reader's point of view
+- the general documentation, organized by the reader's point of viewpoint
   (`docs/design`, `docs/admin`, `docs/devel`, `docs/user`, `docs/studies`);
 - pages for packages we use but do not own (`docs/packages/phlex`, ...);
 - the guidelines every page follows (`docs/GUIDELINES.md` and the

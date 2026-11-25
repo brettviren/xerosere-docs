@@ -1,12 +1,12 @@
 ---
-title: Guidelines for the devel view
+title: Guidelines for the devel viewpoint
 status: draft
 ---
 
-# Guidelines for the devel view
+# Guidelines for the devel viewpoint
 
 Added to the [general guidelines](../GUIDELINES.md) for pages with
-`view: devel`.
+`viewpoint: devel`.
 
 ## Reader
 
@@ -16,7 +16,7 @@ Toolkit or Spack.
 
 ## What belongs
 
-- How to get a working area for each way of installing (the admin view), and
+- How to get a working area for each way of installing (the admin viewpoint), and
   the ways of developing each allows.
 - The edit, build, test, run cycle.
 - Conventions the code follows, and how to add the usual things (a Phlex

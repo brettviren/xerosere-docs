@@ -1,6 +1,6 @@
 ---
 title: The environment
-view: admin
+viewpoint: admin
 status: draft
 ---
 
@@ -27,13 +27,17 @@ follow apply as written.
 | | meaning |
 |---|---|
 | `phlex`, `phlexed`, `xsj` | The commands, found on `PATH`. |
+| `PHLEX_PLUGIN_PATH`, `WIRECELL_PATH`, `LD_LIBRARY_PATH` | Set so that Phlex finds its plugins and the Wire-Cell Toolkit its data and configuration. |
 | `XEROSERE_PREFIX` | The directory the xerosere packages are installed in (`bin/`, `lib/`, `share/`). |
 | `XEROSERE_WORK` | A directory you can write to.  Walk-throughs write under it. |
 | `XEROSERE_DATA` | Where input data files are kept.  Optional: pages that need data say which. |
-| `PHLEX_PLUGIN_PATH`, `WIRECELL_PATH`, `LD_LIBRARY_PATH` | Set so that Phlex finds its plugins and the Wire-Cell Toolkit its data and configuration. |
 
-*Draft: this list is a first proposal and is the place to settle the
-convention.  `XEROSERE_DATA` is not yet set by any `setup.sh`.*
+The `XEROSERE_*` variables exist only for this documentation.  They let a
+page name a location without knowing your system.  No xerosere package reads
+them, and nothing breaks if you never set them: they are a convention between
+`setup.sh` and the pages, not an interface of the software.
+
+*`XEROSERE_DATA` is not yet set by any `setup.sh`.*
 
 ## Check it
 

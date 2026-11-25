@@ -1,6 +1,6 @@
 ---
 title: The documentation system
-view: design
+viewpoint: design
 status: draft
 ---
 
@@ -13,7 +13,7 @@ built.  For people who write pages or maintain the tooling.
 
 One body of documentation for about thirty packages, most of them small.  A
 reader should not need to know which package holds an answer.  A writer,
-usually an LLM, should produce pages that agree in point of view, tone,
+usually an LLM, should produce pages that agree in point of viewpoint, tone,
 layout and linking wherever they are kept.  The text must stay true as the
 code changes.
 
@@ -21,11 +21,11 @@ code changes.
 
 | part | where | role |
 |---|---|---|
-| general pages | `xerosere-docs/docs/VIEW/` | what spans packages, one tree for each view |
+| general pages | `xerosere-docs/docs/VIEW/` | what spans packages, one tree for each viewpoint |
 | package pages | `PACKAGE/docs/` | what belongs to one package |
 | pages for packages we do not own | `xerosere-docs/docs/packages/NAME/` | what we add to their own documentation |
 | guidelines | `GUIDELINES.md` at any level | the rules for the subtree below |
-| manifest | `xerosere-docs/xdoc.toml` | the views and the packages |
+| manifest | `xerosere-docs/xdoc.toml` | the viewpoints and the packages |
 | tool | `xerosere-docs/python/` (`xdoc`) | check, synchronize, build |
 | style | `xerosere-docs/style/` | HTML template, stylesheet, LaTeX preamble |
 
@@ -33,27 +33,27 @@ The build mounts each package's `docs/` at `packages/NAME/` in the site.  A
 package without `docs/index.md` is entered through its `README.md`, so every
 package appears in the site before it adopts these conventions.
 
-## Views
+## Viewpoints
 
-A view is a reader's point of view: `design`, `admin`, `devel`, `user`,
+A viewpoint is a reader's point of viewpoint: `design`, `admin`, `devel`, `user`,
 `studies`.  A
-page belongs to one view, set in its front matter.  The general pages of a
-view are a directory here.  A package's page for a view stays in the
-package, and the view's index lists it through a generated region:
+page belongs to one viewpoint, set in its front matter.  The general pages of a
+viewpoint are a directory here.  A package's page for a viewpoint stays in the
+package, and the viewpoint's index lists it through a generated region:
 
-    <!-- xdoc:index view=user -->
+    <!-- xdoc:index viewpoint=user -->
     - [xerosere-jobs: Using the standard jobs](xdoc:xerosere-jobs/docs/user.md)
     <!-- xdoc:end -->
 
-Adding a view is: a `[views.NAME]` entry in `xdoc.toml`, a directory with
+Adding a viewpoint is: a `[viewpoints.NAME]` entry in `xdoc.toml`, a directory with
 `index.md` and `GUIDELINES.md`.
 
 ## Guidelines
 
 Rules are layered like the tree.  The general rules are in
-[docs/GUIDELINES.md](../GUIDELINES.md).  Each view directory, the packages
+[docs/GUIDELINES.md](../GUIDELINES.md).  Each viewpoint directory, the packages
 directory and any package or subdirectory may add its own `GUIDELINES.md`.
-For a page in a package the chain is: general, its view, package pages, then
+For a page in a package the chain is: general, its viewpoint, package pages, then
 the package's own.  `xdoc guidelines PATH` prints the chain, ready to give to
 an LLM.
 
@@ -139,7 +139,7 @@ Such a page names its notebook and the date of the last entry it takes in
 (`notebook:`, `through:`), and `xdoc status` reports it as *behind* when the
 notebook has later entries.  The rules are in the
 [general guidelines](../GUIDELINES.md) and those of the
-[studies view](../studies/GUIDELINES.md).
+[studies viewpoint](../studies/GUIDELINES.md).
 
 *To do: a command that gives a model what it needs to rewrite the pages: the
 guidelines, the entries after `through`, the pages.*
@@ -210,7 +210,7 @@ tool's tracking and snippet logic does not depend on the format.
 
 ### Generated text is kept in the source
 
-Snippets and view indexes are written into the page by `xdoc sync` and
+Snippets and viewpoint indexes are written into the page by `xdoc sync` and
 checked by `xdoc check`.  The alternative, expanding them only at build
 time, leaves holes in the page as read on the forge and hides code drift
 until someone builds.

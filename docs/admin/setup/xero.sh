@@ -13,7 +13,8 @@ export XEROSERE_WORK="${XEROSERE_WORK:-$HOME/xerosere-work}"   # where walk-thro
 # xdoc:begin contract
 eval "$(cd "$XERO_ROOT" && xero env -t "$XERO_TOPIC")" || return 1
 
-# What every xerosere setup.sh provides (docs/admin/environment.md):
+# Names used by the documentation only; no xerosere package reads them
+# (docs/admin/environment.md):
 export XEROSERE_PREFIX="$XERO_INSTALL"          # where the xerosere packages are installed
 mkdir -p "$XEROSERE_WORK"
 # xdoc:end contract

@@ -1,12 +1,12 @@
 ---
-title: Guidelines for the studies view
+title: Guidelines for the studies viewpoint
 status: draft
 ---
 
-# Guidelines for the studies view
+# Guidelines for the studies viewpoint
 
 Added to the [general guidelines](../GUIDELINES.md) for pages with
-`view: studies`.
+`viewpoint: studies`.
 
 A study is an extended analysis done with Phlex and the xerosere packages:
 a question, the work that answers it, and what was found.  It reads like a
@@ -47,7 +47,7 @@ A study is a directory, `studies/NAME/`:
 | `figures/` | Figures and what makes them. |
 
 A study that belongs to one package may live in that package's `docs/`, with
-`view: studies` in its front matter.
+`viewpoint: studies` in its front matter.
 
 ## The notebook and the pages
 

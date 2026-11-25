@@ -1,6 +1,6 @@
 ---
 title: Use
-view: user
+viewpoint: user
 status: placeholder
 ---
 
@@ -15,7 +15,7 @@ output.
 
 ## User pages of the packages
 
-<!-- xdoc:index view=user -->
+<!-- xdoc:index viewpoint=user -->
 - [xerosere-jobs: The command line of the standard jobs](xdoc:xerosere-jobs/docs/cli.md)
 - [xerosere-jobs: The noise job](xdoc:xerosere-jobs/docs/jobs/noise.md)
 - [xerosere-jobs: The spdir job](xdoc:xerosere-jobs/docs/jobs/spdir.md)

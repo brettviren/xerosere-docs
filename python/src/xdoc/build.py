@@ -45,8 +45,8 @@ def prepared(site: Site, page: Page, ext: str) -> str:
 # ---- navigation ----
 
 def order(site: Site) -> list[Page]:
-    """Pages in reading order: views as listed in xdoc.toml, then packages."""
-    tops = site.views + ["packages"]
+    """Pages in reading order: viewpoints as listed in xdoc.toml, then packages."""
+    tops = site.viewpoints + ["packages"]
 
     def key(p: Page):
         parts = p.site.split("/")

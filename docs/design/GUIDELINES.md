@@ -1,12 +1,12 @@
 ---
-title: Guidelines for the design view
+title: Guidelines for the design viewpoint
 status: draft
 ---
 
-# Guidelines for the design view
+# Guidelines for the design viewpoint
 
 Added to the [general guidelines](../GUIDELINES.md) for pages with
-`view: design`.
+`viewpoint: design`.
 
 ## Reader
 

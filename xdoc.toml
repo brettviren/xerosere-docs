@@ -1,7 +1,7 @@
 # xdoc.toml: what the xerosere documentation is made from.
 #
 # [site]            title, and where the built site is published
-# [views.NAME]      the points of view, in reading order
+# [viewpoints.NAME]      the points of viewpoint, in reading order
 # [package.NAME]    a package whose docs join the site at packages/NAME/
 #     url    the repository on the forge (links to source go here)
 #     ref    the branch the docs describe until the package has release tags
@@ -17,15 +17,15 @@ title = "Xerosere"
 url = "https://github.com/brettviren/xerosere-docs"
 pages = "https://brettviren.github.io/xerosere-docs"
 
-[views.design]
+[viewpoints.design]
 title = "Design"
-[views.admin]
+[viewpoints.admin]
 title = "Install and administer"
-[views.devel]
+[viewpoints.devel]
 title = "Develop"
-[views.user]
+[viewpoints.user]
 title = "Use"
-[views.studies]
+[viewpoints.studies]
 title = "Studies"
 
 [package.xerosere-jobs]

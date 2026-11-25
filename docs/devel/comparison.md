@@ -1,6 +1,6 @@
 ---
 title: Choosing an environment
-view: devel
+viewpoint: devel
 status: placeholder
 ---
 

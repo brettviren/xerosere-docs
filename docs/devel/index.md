@@ -1,6 +1,6 @@
 ---
 title: Develop
-view: devel
+viewpoint: devel
 status: placeholder
 ---
 
@@ -15,6 +15,6 @@ How to work on the xerosere packages.
 
 ## Developer pages of the packages
 
-<!-- xdoc:index view=devel -->
+<!-- xdoc:index viewpoint=devel -->
 *(nothing yet)*
 <!-- xdoc:end -->

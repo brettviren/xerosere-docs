@@ -1,12 +1,12 @@
 ---
-title: Guidelines for the admin view
+title: Guidelines for the admin viewpoint
 status: draft
 ---
 
-# Guidelines for the admin view
+# Guidelines for the admin viewpoint
 
 Added to the [general guidelines](../GUIDELINES.md) for pages with
-`view: admin`.
+`viewpoint: admin`.
 
 ## Reader
 
@@ -22,9 +22,9 @@ want to know after each step that it worked.
 
 ## What does not
 
-- How to set up a development area.  That is the devel view, which builds on
+- How to set up a development area.  That is the devel viewpoint, which builds on
   these pages.
-- Why the packaging is as it is.  Link to the design view.
+- Why the packaging is as it is.  Link to the design viewpoint.
 
 ## Structure of an install page
 

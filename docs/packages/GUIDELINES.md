@@ -13,13 +13,13 @@ not own.
 
 - Its pages are in its repository, under `docs/`.
 - `docs/index.md` says in a paragraph what the package is, then links to its
-  pages.  It is short: the views carry the content.
-- One page for each view the package has something to say to: `design.md`,
-  `user.md`, `devel.md`, `admin.md`.  Leave out a view rather than write an
-  empty page.  When a view needs several pages, use a directory:
+  pages.  It is short: the viewpoints carry the content.
+- One page for each viewpoint the package has something to say to: `design.md`,
+  `user.md`, `devel.md`, `admin.md`.  Leave out a viewpoint rather than write an
+  empty page.  When a viewpoint needs several pages, use a directory:
   `docs/user/index.md`.
-- Each page sets `view` in its front matter.  That is what lists it in the
-  view's index in `xerosere-docs`.
+- Each page sets `viewpoint` in its front matter.  That is what lists it in the
+  viewpoint's index in `xerosere-docs`.
 - `README.md` stays short and for the forge: what the package is, how to
   build it, a link to the docs.  Do not repeat the docs in it.
 - A package may have its own `docs/GUIDELINES.md` for rules particular to it.

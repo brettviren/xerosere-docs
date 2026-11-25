@@ -8,7 +8,7 @@ status: placeholder
 Xerosere is a set of packages for running DUNE simulation and reconstruction
 in the [Phlex](xdoc:xerosere-docs/docs/packages/phlex/index.md) framework,
 with the Wire-Cell Toolkit for LArTPC simulation and signal processing and
-Apache Arrow and HDF5 for data.
+Apache Arrow for data.
 
 Choose the part written for what you want to do.
 

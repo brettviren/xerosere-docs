@@ -1,6 +1,6 @@
 ---
 title: Build a container
-view: admin
+viewpoint: admin
 status: placeholder
 ---
 

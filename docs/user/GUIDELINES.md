@@ -1,12 +1,12 @@
 ---
-title: Guidelines for the user view
+title: Guidelines for the user viewpoint
 status: draft
 ---
 
-# Guidelines for the user view
+# Guidelines for the user viewpoint
 
 Added to the [general guidelines](../GUIDELINES.md) for pages with
-`view: user`.
+`viewpoint: user`.
 
 ## Reader
 
@@ -26,7 +26,7 @@ read the code.  They know the physics and the shell.
 ## What does not
 
 - How the job is built from Phlex modules, beyond what is needed to
-  configure it.  That is the design view.
+  configure it.  That is the design viewpoint.
 - Building anything.
 
 ## Environment
