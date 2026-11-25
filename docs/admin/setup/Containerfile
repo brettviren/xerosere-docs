@@ -13,9 +13,11 @@ ARG XEROSERE_ENV_DIR=/cvmfs/xerosere.example.org/env/xerosere
 
 RUN command -v git >/dev/null || (dnf -y install git-core && dnf clean all)
 
-# uv, then xero, for every user of the image.
+# uv, then xero, for every user of the image.  uv keeps the Pythons it
+# installs in one place that all users can read.
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python
 RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
-RUN UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin UV_PYTHON_INSTALL_DIR=/opt/uv/python \
+RUN UV_TOOL_DIR=/opt/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin \
     uv tool install ${XERO_SOURCE}
 
 # The area and the build: the same script as every other way to install.

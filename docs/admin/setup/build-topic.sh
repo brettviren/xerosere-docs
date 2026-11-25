@@ -75,6 +75,7 @@ fi
 #    environment has it) in the environment.
 #  - wire-cell-data goes on WIRECELL_PATH ahead of the environment's copy.
 #  - The GDML files of dunecore go on GDML_PATH.
+#  - The Python tools (xsj) get a Python of their own, whatever the system's.
 if ! grep -q WITH_JSONNET_LIBS "topics/$XERO_TOPIC/topic.toml"; then
 torch="$(ls -d "$view"/lib/python3*/site-packages/torch/share/cmake/Torch 2>/dev/null | head -1 || true)"
 cat >> "topics/$XERO_TOPIC/topic.toml" <<EOF
@@ -89,6 +90,9 @@ ${torch:+Torch_DIR = \"$torch\"}
 [env.$XERO_ENV.prepend]
 WIRECELL_PATH = ["{source}/wire-cell-data"]
 GDML_PATH = ["{refs}/dunecore/dunecore/Geometry/gdml"]
+
+[python]
+python = "3.12"
 EOF
 fi
 # xdoc:end wct
