@@ -1,0 +1,155 @@
+# xdoc.toml: what the xerosere documentation is made from.
+#
+# [site]            title, and where the built site is published
+# [views.NAME]      the points of view, in reading order
+# [package.NAME]    a package whose docs join the site at packages/NAME/
+#     url    the repository on the forge (links to source go here)
+#     ref    the branch the docs describe until the package has release tags
+#     docs   the package's docs directory (default "docs")
+#     kind   "xerosere": the package holds its own docs
+#            "external": not ours; our docs for it are in docs/packages/NAME/
+#     upstream  for kind "external": the package's own documentation
+#
+# Source for each package is found through XDOC_SOURCE_PATH (see README.md).
+
+[site]
+title = "Xerosere"
+url = "https://github.com/brettviren/xerosere-docs"
+pages = "https://brettviren.github.io/xerosere-docs"
+
+[views.design]
+title = "Design"
+[views.admin]
+title = "Install and administer"
+[views.devel]
+title = "Develop"
+[views.user]
+title = "Use"
+
+[package.xerosere-jobs]
+url = "https://github.com/brettviren/xerosere-jobs"
+ref = "main"
+
+[package.dune-config]
+url = "https://github.com/brettviren/dune-config"
+ref = "phlex-0.4"
+
+[package.phlexed]
+url = "https://github.com/brettviren/phlexed"
+ref = "phlex-0.4"
+
+[package.phlex-config]
+url = "https://github.com/brettviren/phlex-config"
+ref = "phlex-0.4"
+
+[package.phlex-arrow-common]
+url = "https://github.com/brettviren/phlex-arrow-common"
+ref = "phlex-0.4"
+
+[package.phlex-arrow-hdf]
+url = "https://github.com/brettviren/phlex-arrow-hdf"
+ref = "phlex-0.4"
+
+[package.phlex-ntuple]
+url = "https://github.com/brettviren/phlex-ntuple"
+ref = "phlex-0.4"
+
+[package.phlex-gdml]
+url = "https://github.com/brettviren/phlex-gdml"
+ref = "main"
+
+[package.dune-geo-phlex]
+url = "https://github.com/brettviren/dune-geo-phlex"
+ref = "main"
+
+[package.gdml-objects]
+url = "https://github.com/brettviren/gdml-objects"
+ref = "main"
+
+[package.wire-cell-phlex]
+url = "https://github.com/brettviren/wire-cell-phlex"
+ref = "phlex-0.4"
+
+[package.wire-cell-phlex-arrow]
+url = "https://github.com/brettviren/wire-cell-phlex-arrow"
+ref = "phlex-0.4"
+
+[package.wire-cell-arrow]
+url = "https://github.com/WireCell/wire-cell-arrow"
+ref = "main"
+
+[package.edep-phlex]
+url = "https://github.com/brettviren/edep-phlex"
+ref = "phlex-0.4"
+
+[package.edep-sim-phlex]
+url = "https://github.com/brettviren/edep-sim-phlex"
+ref = "phlex-0.4"
+
+[package.edep-arrow]
+url = "https://github.com/brettviren/edep-arrow"
+ref = "main"
+
+[package.hepmc-phlex]
+url = "https://github.com/brettviren/hepmc-phlex"
+ref = "phlex-0.4"
+
+[package.dune-daq-phlex]
+url = "https://github.com/brettviren/dune-daq-phlex"
+ref = "phlex-0.4"
+
+[package.dune-daq-arrow-frame-hdf]
+url = "https://github.com/brettviren/dune-daq-arrow-frame-hdf"
+ref = "main"
+
+[package.dune-daq-codec]
+url = "https://github.com/brettviren/dune-daq-codec"
+ref = "main"
+
+[package.dune-daq-hdf]
+url = "https://github.com/brettviren/dune-daq-hdf"
+ref = "main"
+
+[package.dune-daq-types]
+url = "https://github.com/brettviren/dune-daq-types"
+ref = "main"
+
+[package.arrow-hdf]
+url = "https://github.com/brettviren/arrow-hdf"
+ref = "main"
+
+[package.arrow-ntuple]
+url = "https://github.com/brettviren/arrow-ntuple"
+ref = "main"
+
+[package.boost-config]
+url = "https://github.com/brettviren/boost-config"
+ref = "main"
+
+[package.hep-config]
+url = "https://github.com/brettviren/hep-config"
+ref = "main"
+
+[package.hep-units]
+url = "https://github.com/brettviren/hep-units"
+ref = "main"
+
+# Packages we use but do not own.  Their pages are in docs/packages/NAME/.
+
+[package.phlex]
+kind = "external"
+url = "https://github.com/Framework-R-D/phlex"
+ref = "v0.4.3"
+upstream = "https://framework-r-d.github.io/phlex/"
+
+[package.wire-cell-toolkit]
+kind = "external"
+url = "https://github.com/WireCell/wire-cell-toolkit"
+ref = "phlex-0.4"
+upstream = "https://wirecell.bnl.gov/"
+
+[package.edep-sim]
+kind = "external"
+url = "https://github.com/ClarkMcGrew/edep-sim"
+ref = "edep-sim"
+upstream = "https://github.com/ClarkMcGrew/edep-sim/blob/master/README.md"
