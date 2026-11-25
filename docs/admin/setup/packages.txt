@@ -4,6 +4,7 @@
 #   kind=none     data only: nothing to build
 #   spack=NAME    built here in place of the package NAME of the external
 #                 environment
+#   ref-only      a reference: checked out, never built
 hep-units                 main       brettviren
 boost-config              main       brettviren
 hep-config                main       brettviren
@@ -34,3 +35,5 @@ wire-cell-phlex-arrow     phlex-0.4  brettviren
 dune-geo-phlex            main       brettviren
 dune-config               phlex-0.4  brettviren
 xerosere-jobs             main       brettviren
+# The GDML files the jobs read their geometry from.
+dunecore                  develop    DUNE  ref-only

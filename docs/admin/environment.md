@@ -28,6 +28,7 @@ follow apply as written.
 |---|---|
 | `phlex`, `phlexed`, `xsj` | The commands, found on `PATH`. |
 | `PHLEX_PLUGIN_PATH`, `WIRECELL_PATH`, `LD_LIBRARY_PATH` | Set so that Phlex finds its plugins and the Wire-Cell Toolkit its data and configuration. |
+| `GDML_PATH` | Where the GDML files of the detectors are.  Jobs read their geometry from them. |
 | `XEROSERE_PREFIX` | The directory the xerosere packages are installed in (`bin/`, `lib/`, `share/`). |
 | `XEROSERE_WORK` | A directory you can write to.  Walk-throughs write under it. |
 | `XEROSERE_DATA` | Where input data files are kept.  Optional: pages that need data say which. |

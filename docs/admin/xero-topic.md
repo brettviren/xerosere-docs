@@ -86,9 +86,10 @@ fi
 ```
 <!-- xdoc:end -->
 
-It makes the topic and adds each package as a source.  Two packages are
-special: `wire-cell-data` is data and is not built, and `edep-sim` is built
-here in place of the one in the external environment.
+It makes the topic and adds each package as a source.  Three are special:
+`wire-cell-data` is data and is not built, `edep-sim` is built here in place
+of the one in the external environment, and `dunecore` is a reference, there
+only for its GDML files.
 
 <!-- xdoc:snippet xerosere-docs:docs/admin/setup/build-topic.sh anchor=topic -->
 ```bash
@@ -97,12 +98,12 @@ test -f "topics/$XERO_TOPIC/topic.toml" || xero topic new -e "$XERO_ENV" "$XERO_
 grep -v '^ *#' "$XEROSERE_PACKAGES" | while read -r name ref owner options; do
     test -n "$name" || continue
     test -d "repos/$name.git" || xero repo add "$name" "$XEROSERE_GIT/$owner/$name.git"
-    test -e "topics/$XERO_TOPIC/source/$name" || {
-        kind=""; spack=""
+    test -e "topics/$XERO_TOPIC/source/$name" || test -e "topics/$XERO_TOPIC/refs/$name" || {
+        kind=""; spack=""; refonly=""
         for o in $options; do
-            case "$o" in kind=*) kind="${o#kind=}";; spack=*) spack="${o#spack=}";; esac
+            case "$o" in kind=*) kind="${o#kind=}";; spack=*) spack="${o#spack=}";; ref-only) refonly=1;; esac
         done
-        xero source add -t "$XERO_TOPIC" ${kind:+--kind "$kind"} "$name" "$ref"
+        xero source add -t "$XERO_TOPIC" ${kind:+--kind "$kind"} ${refonly:+--ref-only} "$name" "$ref"
         test -z "$spack" || sed -i "/^\\[source\\.$name\\]/a spack = \"$spack\"" "topics/$XERO_TOPIC/topic.toml"
     }
 done
@@ -124,6 +125,7 @@ It adds the settings of the build:
 #    Jsonnet library as Phlex, and it finds ROOT (and libtorch, if the
 #    environment has it) in the environment.
 #  - wire-cell-data goes on WIRECELL_PATH ahead of the environment's copy.
+#  - The GDML files of dunecore go on GDML_PATH.
 if ! grep -q WITH_JSONNET_LIBS "topics/$XERO_TOPIC/topic.toml"; then
 torch="$(ls -d "$view"/lib/python3*/site-packages/torch/share/cmake/Torch 2>/dev/null | head -1)"
 cat >> "topics/$XERO_TOPIC/topic.toml" <<EOF
@@ -137,6 +139,7 @@ ${torch:+Torch_DIR = \"$torch\"}
 
 [env.$XERO_ENV.prepend]
 WIRECELL_PATH = ["{source}/wire-cell-data"]
+GDML_PATH = ["{refs}/dunecore/dunecore/Geometry/gdml"]
 EOF
 fi
 ```

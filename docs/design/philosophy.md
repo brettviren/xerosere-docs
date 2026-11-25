@@ -129,6 +129,10 @@ of the job layer.  It is not a global service.
 Reason: algorithms state what they need as inputs, which is how Phlex
 schedules and how results stay reproducible.
 
+Shows in: the standard jobs, whose Wire-Cell islands take their wires and
+drift planes as inputs made from GDML, and `phlex-gdml`, which provides the
+GDML document.
+
 ## One system of units
 
 Every number in a program is in one system of units, that of CLHEP.  A
