@@ -2,7 +2,7 @@
 title: Build the xerosere packages with xero
 viewpoint: admin
 status: draft
-tested: "2026-11-25: build-topic.sh built all packages inside the container image (232 build steps), and set up all sources from the forge on a host. Not yet run from the forge to a finished build in one go."
+tested: "2026-12-04: build-topic.sh built all packages and the Python tools inside the container image, and set up all sources from the forge on a host. Not yet run from the forge to a finished build in one go."
 ---
 
 # Build the xerosere packages with xero
@@ -135,7 +135,8 @@ It adds the settings of the build:
 #    environment has it) in the environment.
 #  - wire-cell-data goes on WIRECELL_PATH ahead of the environment's copy.
 #  - The GDML files of dunecore go on GDML_PATH.
-#  - The Python tools (xsj) get a Python of their own, whatever the system's.
+#  - The Python tools (xsj) run on the environment's Python and see its
+#    packages, and get what xsj needs to read and plot output files.
 if ! grep -q WITH_JSONNET_LIBS "topics/$XERO_TOPIC/topic.toml"; then
 torch="$(ls -d "$view"/lib/python3*/site-packages/torch/share/cmake/Torch 2>/dev/null | head -1 || true)"
 cat >> "topics/$XERO_TOPIC/topic.toml" <<EOF
@@ -152,7 +153,8 @@ WIRECELL_PATH = ["{source}/wire-cell-data"]
 GDML_PATH = ["{refs}/dunecore/dunecore/Geometry/gdml"]
 
 [python]
-python = "3.12"
+mode = "layered"
+requirements = ["h5py", "numpy", "matplotlib"]
 EOF
 fi
 ```
@@ -186,3 +188,8 @@ Run the script again.  `xero` rebuilds what changed.
 
 - `xero source: No such command 'add'`: the installed `xero` is older than
   these steps need.
+- `Error importing numpy: you should not try to import numpy from its source
+  directory` from `xsj plot` or `import numpy`: the topic's Python is not
+  the environment's, and finds packages made for another version.  The
+  topic must have `mode = "layered"` under `[python]` in its `topic.toml`,
+  as the script writes it.  Then run `xero build` again.

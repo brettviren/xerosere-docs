@@ -2,6 +2,7 @@
 title: The environment
 viewpoint: admin
 status: draft
+tested: "2026-12-04: the check run in the reference container image, from its setup.sh"
 ---
 
 # The environment

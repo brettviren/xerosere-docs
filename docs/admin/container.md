@@ -2,7 +2,7 @@
 title: Build a container
 viewpoint: admin
 status: draft
-tested: "2026-11-25: image built with this Containerfile on the externals image and spdir, morse and noise run in it. The package repositories came from local copies added to the build, not from the forge; a build from the forge is still to be run."
+tested: "2026-12-04: image built with this Containerfile on the externals image; every command of the user pages of xerosere-jobs run in it (32 commands, plots included). The package repositories came from local copies added to the build, not from the forge; a build from the forge is still to be run."
 ---
 
 # Build a container
